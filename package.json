@@ -1,0 +1,12 @@
+{
+  "name": "bada-shanren-art",
+  "version": "1.0.0",
+  "private": true,
+  "description": "八大山人艺术全览图志 — 多维信息图表、实测留白重心与馆藏真迹交互视觉志",
+  "homepage": "https://tools.xiaosang.cc/bada-shanren-art/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/holynova/bada-shanren-art.git"
+  },
+  "license": "MIT"
+}

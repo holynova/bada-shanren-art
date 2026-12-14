@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="8" fill="#9E2A22"/>
+  <rect x="4" y="4" width="56" height="56" rx="5" fill="none" stroke="#FAF7F1" stroke-width="2" opacity="0.45"/>
+  <g fill="#FAF7F1" font-family="Songti SC, Noto Serif SC, serif" font-weight="700" font-size="22" text-anchor="middle">
+    <text x="44" y="29">八</text>
+    <text x="44" y="53">大</text>
+    <text x="20" y="29">山</text>
+    <text x="20" y="53">人</text>
+  </g>
+</svg>

@@ -1,0 +1,2054 @@
+/* ==========================================================================
+   八大山人艺术全览图志 — 宣纸墨韵视觉系统
+   ========================================================================== */
+
+:root {
+  --paper: #F4EFE6;
+  --paper-light: #FAF7F1;
+  --paper-deep: #EAE2D3;
+  --paper-mount: #E3D9C6;
+  --ink: #181715;
+  --ink-mid: #46413B;
+  --ink-muted: #6A6257;
+  --ink-faint: rgba(24, 23, 21, 0.08);
+  --rule: rgba(24, 23, 21, 0.14);
+  --rule-strong: rgba(24, 23, 21, 0.28);
+  --cinnabar: #9E2A22;
+  --cinnabar-soft: rgba(158, 42, 34, 0.10);
+  --indigo: #2E4C59;
+  --indigo-soft: rgba(46, 76, 89, 0.10);
+  --ochre: #967346;
+  --ochre-soft: rgba(150, 115, 70, 0.12);
+  --vitrine: #1B1917;
+  --vitrine-text: #EFE9DD;
+  --vitrine-muted: #B6ADA0;
+
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-calli: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "Noto Serif SC", serif;
+  --font-sans: "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-plate: 0 18px 44px rgba(24, 23, 21, 0.10), 0 2px 8px rgba(24, 23, 21, 0.06);
+  --shadow-subtle: 0 8px 24px rgba(24, 23, 21, 0.06);
+  --max-w: 1320px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-serif);
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.75;
+  overflow-x: clip;
+  /* 宣纸温润纤维底纹 */
+  background-image:
+    radial-gradient(ellipse at 18% 8%, rgba(150, 115, 70, 0.055), transparent 55%),
+    radial-gradient(ellipse at 85% 32%, rgba(46, 76, 89, 0.035), transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Browser surfaces themed to the palette */
+::selection {
+  background: rgba(158, 42, 34, 0.18);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(24, 23, 21, 0.28);
+  border-radius: 99px;
+  border: 2px solid var(--paper-deep);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cinnabar);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.num, .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Top Scroll Progress & Floating Monograph Navigation
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--cinnabar);
+  z-index: 200;
+  transition: width 80ms linear;
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: rgba(244, 239, 230, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-nav-inner {
+  max-width: var(--max-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.seal-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--cinnabar);
+  color: var(--paper-light);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.05;
+  border-radius: 2px;
+  letter-spacing: 0;
+  box-shadow: inset 0 0 0 1px rgba(250, 247, 241, 0.28);
+  flex-shrink: 0;
+}
+
+.seal-mark.seal-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 2px;
+  font-size: 10px;
+  text-align: center;
+  width: 30px;
+  height: 30px;
+}
+
+.nav-brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink-mid);
+  font-size: 13.5px;
+  padding: 6px 11px;
+  border-radius: 3px;
+  white-space: nowrap;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--cinnabar);
+  background: var(--cinnabar-soft);
+}
+
+/* ==========================================================================
+   Layout Container & Chapter Rhythm
+   ========================================================================== */
+.container {
+  max-width: var(--max-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.chapter {
+  padding: 96px 0;
+  border-top: 1px solid var(--rule);
+  position: relative;
+  overflow-x: clip;
+}
+
+.chapter-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px 24px;
+  align-items: start;
+  margin-bottom: 44px;
+}
+
+.chapter-glyph {
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid var(--cinnabar);
+  color: var(--cinnabar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 700;
+  border-radius: 2px;
+  margin-top: 4px;
+  background: var(--paper-light);
+}
+
+.chapter-head h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+}
+
+.chapter-lead {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--ink-mid);
+  font-size: 15.5px;
+  line-height: 1.8;
+}
+
+/* ==========================================================================
+   Opening Exhibition Hero
+   ========================================================================== */
+.hero {
+  padding: 52px 0 76px;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-title-wrap,
+.hero-main,
+.hero-stage,
+.chapter-head > div,
+.era-spread > *,
+.sig-grid > *,
+.eye-layout > *,
+.void-top-grid > *,
+.inspector-spread > *,
+.brush-grid > *,
+.lineage-wrap > *,
+.stats-dual-grid > * {
+  min-width: 0;
+}
+
+.hero-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero-vertical-col {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-calli);
+  font-size: 22px;
+  letter-spacing: 0.26em;
+  color: var(--cinnabar);
+  padding: 10px 8px;
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  line-height: 1.4;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.hero-main h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2.4rem, 4.4vw, 3.85rem);
+  line-height: 1.16;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.hero-sub {
+  margin: 0 0 24px;
+  font-size: 16.5px;
+  color: var(--ink-mid);
+  max-width: 44ch;
+  line-height: 1.85;
+}
+
+.hero-quote {
+  margin: 0 0 28px;
+  padding: 16px 20px;
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.hero-quote p {
+  margin: 0 0 6px;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.hero-quote cite {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+
+.hero-fact-val {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.hero-fact-val span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--cinnabar);
+  margin-left: 3px;
+}
+
+.hero-fact-label {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+/* Hero Right: Authentic Museum Exhibition Triptych Stage */
+.hero-stage {
+  display: grid;
+  grid-template-columns: 1.35fr 0.72fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.hero-plate-main {
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 14px;
+  box-shadow: var(--shadow-plate);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-plate-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-deep);
+  aspect-ratio: 3 / 4.2;
+  cursor: zoom-in;
+}
+
+.hero-plate-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 650ms var(--ease-out-expo);
+}
+
+.hero-plate-frame:hover img {
+  transform: scale(1.028);
+}
+
+.plate-meta-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  font-size: 13px;
+}
+
+#heroMainVoid {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.plate-meta-title {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.plate-meta-sub {
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+.hero-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-thumb-btn {
+  text-align: left;
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 200ms ease, transform 240ms var(--ease-out-expo), box-shadow 200ms ease;
+}
+
+.hero-thumb-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--rule-strong);
+  box-shadow: var(--shadow-subtle);
+}
+
+.hero-thumb-btn.active {
+  border-color: var(--cinnabar);
+  background: #FCF9F4;
+}
+
+.hero-thumb-img {
+  width: 100%;
+  height: 112px;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.hero-thumb-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.hero-thumb-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.hero-thumb-caption .void-pill {
+  font-size: 11px;
+  color: var(--cinnabar);
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   Shared Chart Panel & Interactive Controls
+   ========================================================================== */
+.chart-surface {
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 26px 28px;
+  position: relative;
+}
+
+.chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chart-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+}
+
+.chart-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--ink-mid);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-line {
+  width: 18px;
+  height: 2.5px;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+.pill-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill-btn {
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-mid);
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 2px;
+  transition: all 180ms ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.pill-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-light);
+}
+
+.pill-btn.cinnabar.active {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: var(--paper-light);
+}
+
+/* SVG Tooltip */
+.chart-svg-wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chart-svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mobile-scroll-hint {
+  display: none;
+  font-size: 12px;
+  color: var(--cinnabar);
+  margin: -6px 0 10px;
+  letter-spacing: 0.02em;
+}
+
+.svg-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(24, 23, 21, 0.94);
+  color: var(--paper-light);
+  padding: 10px 13px;
+  border-radius: 3px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  max-width: 240px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+  z-index: 30;
+}
+
+.svg-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Chapter 1: Timeline + Synced Era Artwork Spread
+   ========================================================================== */
+.era-spread {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.era-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.era-tab {
+  text-align: left;
+  padding: 11px 12px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  transition: all 180ms ease;
+}
+
+.era-tab:hover {
+  border-color: var(--rule-strong);
+}
+
+.era-tab.active {
+  background: var(--ink);
+  color: var(--paper-light);
+  border-color: var(--ink);
+}
+
+.era-tab-year {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.76;
+  margin-bottom: 3px;
+}
+
+.era-tab-name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.era-detail-box {
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.era-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--cinnabar);
+  margin-bottom: 10px;
+}
+
+.era-detail-box h3 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+}
+
+.era-detail-box p {
+  margin: 0 0 16px;
+  color: var(--ink-mid);
+  font-size: 15px;
+}
+
+.era-style-note {
+  padding-top: 14px;
+  border-top: 1px dashed var(--rule-strong);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.era-plate {
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-subtle);
+}
+
+.era-plate-img {
+  height: 290px;
+  background: var(--paper-deep);
+  overflow: hidden;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.era-plate-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--paper-deep);
+}
+
+/* ==========================================================================
+   Chapter 2: Signature Anatomy & Moniker Flow
+   ========================================================================== */
+.sig-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.sig-lab {
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sig-canvas-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+  margin: 18px 0;
+  padding: 18px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+
+.sig-vector-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+  position: relative;
+}
+
+.sig-photo-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sig-crop-frame {
+  height: 196px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--paper-deep);
+  position: relative;
+  cursor: zoom-in;
+}
+
+.sig-crop-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* 精准聚焦《鸟石图》右上角的「八大山人画」与朱文大印 */
+  object-position: 86% 6%;
+  transform: scale(1.65);
+  transform-origin: 86% 8%;
+}
+
+.sig-explanation {
+  font-size: 14px;
+  color: var(--ink-mid);
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ==========================================================================
+   Chapter 3: White-Eye Anatomy & Zoomorphic Physics Lab
+   ========================================================================== */
+.eye-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.eye-compare-panel {
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 26px 28px;
+}
+
+.eye-arch-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.eye-arch-btn {
+  padding: 10px 8px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-mid);
+  transition: all 180ms ease;
+}
+
+.eye-arch-btn.active {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: var(--paper-light);
+}
+
+.eye-showcase {
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 20px;
+  box-shadow: var(--shadow-plate);
+}
+
+.eye-showcase-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.eye-full-plate {
+  background: var(--paper-deep);
+  height: 410px;
+  overflow: hidden;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye-full-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.eye-detail-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.eye-magnifier {
+  height: 180px;
+  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+  position: relative;
+  background: var(--paper-deep);
+}
+
+.eye-magnifier img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-out-expo), object-position 420ms var(--ease-out-expo);
+}
+
+.eye-magnifier-tag {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(24, 23, 21, 0.82);
+  color: var(--paper-light);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.eye-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.eye-kv-item {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.eye-kv-item dt {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.eye-kv-item dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Chapter 4: Negative Space Data Lab + Real Artwork Composition Inspector
+   ========================================================================== */
+.void-top-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.inspector-spread {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 26px 28px;
+  align-items: center;
+}
+
+.inspector-stage {
+  position: relative;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 460px;
+  overflow: hidden;
+}
+
+.inspector-frame {
+  position: relative;
+  display: inline-block;
+  max-height: 432px;
+  max-width: 100%;
+}
+
+.inspector-frame img {
+  max-height: 432px;
+  width: auto;
+  display: block;
+  cursor: zoom-in;
+}
+
+.inspector-overlay-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.inspector-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.inspector-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.inspector-metric-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cinnabar);
+}
+
+.inspector-metric-lbl {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.toggle-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  font-size: 12.5px;
+  color: var(--ink-mid);
+  border-radius: 2px;
+}
+
+.toggle-chip.on {
+  background: var(--ink);
+  color: var(--paper-light);
+  border-color: var(--ink);
+}
+
+/* ==========================================================================
+   Chapter 5: 5 Compositional Blueprints + Handscroll Theatre
+   ========================================================================== */
+.comp-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 42px;
+}
+
+.comp-item {
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 200ms ease, transform 240ms var(--ease-out-expo);
+  cursor: pointer;
+}
+
+.comp-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--cinnabar);
+}
+
+.comp-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.comp-item h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.comp-svg-box {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  height: 142px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comp-thumb-pair {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.comp-thumb-pair img {
+  width: 62px;
+  height: 76px;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+}
+
+.comp-item p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-mid);
+  line-height: 1.65;
+}
+
+/* Full-Bleed Dark Museum Vitrine for Handscroll */
+.handscroll-vitrine {
+  background: var(--vitrine);
+  color: var(--vitrine-text);
+  padding: 36px 0 32px;
+  margin: 16px -28px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vitrine-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.vitrine-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.vitrine-top h3 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  color: var(--vitrine-text);
+  letter-spacing: 0.06em;
+}
+
+.vitrine-top p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--vitrine-muted);
+}
+
+.scroll-viewport {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #24211E;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 18px 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-viewport:active {
+  cursor: grabbing;
+}
+
+.scroll-viewport img {
+  max-width: none;
+  height: 310px;
+  width: auto;
+  display: block;
+  pointer-events: none;
+  filter: contrast(1.03);
+}
+
+.scroll-wave-wrap {
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 14px 16px 12px;
+}
+
+.scroll-stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.scroll-stop-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--vitrine-text);
+  padding: 6px 12px;
+  font-size: 12.5px;
+  border-radius: 2px;
+  transition: all 180ms ease;
+}
+
+.scroll-stop-btn:hover,
+.scroll-stop-btn.active {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: #FAF7F1;
+}
+
+.scroll-stop-desc {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--vitrine-muted);
+}
+
+/* ==========================================================================
+   Chapter 6: Radar + Ink Five-Tones + Calligraphy Plates
+   ========================================================================== */
+.brush-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.ink-spectrum {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ink-swatch {
+  border: 1px solid var(--rule);
+  background: var(--paper-light);
+  padding: 12px;
+  text-align: left;
+  transition: border-color 180ms ease, transform 200ms var(--ease-out-expo);
+}
+
+.ink-swatch:hover,
+.ink-swatch.active {
+  border-color: var(--cinnabar);
+  transform: translateY(-2px);
+}
+
+.ink-blob {
+  height: 44px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+.ink-swatch-name {
+  font-size: 14px;
+  font-weight: 700;
+  display: block;
+}
+
+.ink-swatch-ratio {
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+.ink-detail-caption {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  font-size: 13.5px;
+  color: var(--ink-mid);
+}
+
+.calli-plates {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.calli-plate {
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 12px;
+  cursor: zoom-in;
+}
+
+.calli-plate img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: center 20%;
+  background: var(--paper-deep);
+}
+
+.calli-plate figcaption {
+  padding-top: 8px;
+  font-size: 12.5px;
+  color: var(--ink-mid);
+}
+
+/* ==========================================================================
+   Chapter 7: Art History Lineage + Four Monks Table + Genre/Museum Charts
+   ========================================================================== */
+.lineage-wrap {
+  display: grid;
+  grid-template-columns: 1.45fr 0.55fr;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.lineage-info {
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lineage-info h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.lineage-era {
+  font-size: 12.5px;
+  color: var(--cinnabar);
+  margin-bottom: 14px;
+}
+
+.lineage-info p {
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  color: var(--ink-mid);
+}
+
+.monks-table-wrap {
+  overflow-x: auto;
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  margin-bottom: 36px;
+}
+
+.monks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.monks-table th {
+  padding: 14px 18px;
+  background: var(--paper-deep);
+  border-bottom: 1px solid var(--rule-strong);
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.monks-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-mid);
+  vertical-align: top;
+}
+
+.monks-table tr.is-bada td {
+  background: rgba(158, 42, 34, 0.055);
+  color: var(--ink);
+}
+
+.monks-table tr.is-bada td:first-child {
+  color: var(--cinnabar);
+  font-weight: 700;
+}
+
+.stats-dual-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 28px;
+}
+
+/* ==========================================================================
+   Chapter 8: Curated Museum Gallery (Authentic Aspect Ratios)
+   ========================================================================== */
+.gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.gallery-masonry {
+  columns: 4 270px;
+  column-gap: 20px;
+}
+
+.gallery-plate {
+  break-inside: avoid;
+  margin-bottom: 22px;
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  padding: 12px;
+  cursor: zoom-in;
+  transition: transform 240ms var(--ease-out-expo), border-color 200ms ease, box-shadow 240ms ease;
+}
+
+.gallery-plate:hover {
+  transform: translateY(-3px);
+  border-color: var(--cinnabar);
+  box-shadow: var(--shadow-plate);
+}
+
+.gallery-plate-img {
+  background: var(--paper-deep);
+  overflow: hidden;
+}
+
+.gallery-plate-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gallery-plate-foot {
+  padding-top: 10px;
+}
+
+.gallery-plate-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.gallery-plate-title strong {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.gallery-plate-title span {
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  color: var(--cinnabar);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gallery-plate-meta {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Museum Lightbox Modal (Protected Focus for Artwork Inspection)
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(20, 18, 16, 0.90);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-shell {
+  width: 100%;
+  max-width: 1180px;
+  max-height: 92vh;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-visual {
+  background: #1C1A18;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 22px;
+  min-height: 520px;
+}
+
+.lightbox-visual img {
+  max-height: 82vh;
+  width: auto;
+  transition: transform 280ms var(--ease-out-expo);
+  cursor: zoom-in;
+}
+
+.lightbox-visual img.zoomed {
+  max-height: none;
+  width: 145%;
+  cursor: zoom-out;
+}
+
+.lightbox-info {
+  padding: 28px 28px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(24, 23, 21, 0.72);
+  color: #FAF7F1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-close:hover {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+}
+
+.lightbox-info h3 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.lightbox-kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  font-size: 13px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.lightbox-kv dt {
+  color: var(--ink-muted);
+}
+
+.lightbox-kv dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.lightbox-nav {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ==========================================================================
+   Colophon Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  background: var(--paper-deep);
+  padding: 48px 0 56px;
+  font-size: 13.5px;
+  color: var(--ink-mid);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.footer-seal-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .hero-grid,
+  .era-spread,
+  .sig-grid,
+  .eye-layout,
+  .void-top-grid,
+  .inspector-spread,
+  .brush-grid,
+  .lineage-wrap,
+  .stats-dual-grid {
+    grid-template-columns: 1fr;
+  }
+  .comp-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lightbox-shell {
+    grid-template-columns: 1fr;
+    max-height: 94vh;
+  }
+  .lightbox-visual {
+    min-height: 320px;
+    max-height: 46vh;
+  }
+}
+
+@media (max-width: 720px) {
+  html {
+    font-size: 16px;
+  }
+  .container, .vitrine-inner {
+    padding: 0 16px;
+  }
+  /* 移动端导航改为双行：上行印章标题，下行可横向轻滑章节条 */
+  .site-nav-inner {
+    height: auto;
+    padding: 10px 16px 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .nav-brand {
+    justify-content: flex-start;
+  }
+  .nav-brand-title {
+    font-size: 15.5px;
+  }
+  .nav-links {
+    width: 100%;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  .nav-links a {
+    font-size: 14px;
+    padding: 6px 12px;
+    background: var(--paper-light);
+    border: 1px solid var(--rule);
+  }
+  .nav-links a.active {
+    background: var(--cinnabar);
+    border-color: var(--cinnabar);
+    color: var(--paper-light);
+  }
+
+  .hero {
+    padding: 28px 0 48px;
+  }
+  .hero-grid {
+    gap: 28px;
+  }
+  .hero-main h1 {
+    font-size: 2.25rem;
+    margin-bottom: 14px;
+  }
+  .hero-sub {
+    font-size: 15.5px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+  }
+  .hero-quote {
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+  .hero-quote p {
+    font-size: 15px;
+  }
+  .hero-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 18px;
+  }
+  .hero-fact-val {
+    font-size: 22px;
+  }
+  .hero-fact-label {
+    font-size: 13px;
+  }
+
+  /* 移动端封面展台：大图清晰 + 下方 3 张横向大图切换卡片 */
+  .hero-stage {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .hero-plate-main {
+    padding: 12px;
+  }
+  .hero-plate-frame {
+    aspect-ratio: 4 / 4.8;
+  }
+  .plate-meta-title {
+    font-size: 15.5px;
+  }
+  .plate-meta-sub {
+    font-size: 13px;
+  }
+  .hero-side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-thumb-btn {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 12px;
+  }
+  .hero-thumb-img {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+  }
+  .hero-thumb-caption {
+    flex: 1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14.5px;
+  }
+  .hero-thumb-caption .void-pill {
+    font-size: 12.5px;
+  }
+  .hero-vertical-col {
+    display: none;
+  }
+
+  .chapter {
+    padding: 52px 0;
+  }
+  .chapter-head {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .chapter-glyph {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+  .chapter-head h2 {
+    font-size: 1.55rem;
+    line-height: 1.3;
+  }
+  .chapter-lead {
+    font-size: 15px;
+    line-height: 1.78;
+  }
+
+  .chart-surface,
+  .era-detail-box,
+  .sig-lab,
+  .eye-compare-panel,
+  .inspector-spread,
+  .lineage-info {
+    padding: 18px 14px;
+  }
+  .chart-title {
+    font-size: 16.5px;
+  }
+  .chart-subtitle {
+    font-size: 13px;
+  }
+  .legend-row {
+    font-size: 13px;
+    gap: 12px;
+  }
+  .pill-btn, .toggle-chip {
+    padding: 8px 13px;
+    font-size: 13.5px;
+    min-height: 38px;
+  }
+  .mobile-scroll-hint {
+    display: block;
+  }
+  /* 宽型时间轴与星图在移动端保持可读最小宽度，支持手势平滑横滑 */
+  #timelineChartWrap svg {
+    min-width: 720px;
+  }
+  #lineageSvgWrap svg {
+    min-width: 640px;
+  }
+
+  .era-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .era-tab {
+    padding: 10px 11px;
+  }
+  .era-tab-year {
+    font-size: 11.5px;
+  }
+  .era-tab-name {
+    font-size: 14px;
+  }
+  .era-detail-box h3 {
+    font-size: 21px;
+  }
+  .era-plate-img {
+    height: 260px;
+  }
+
+  .sig-canvas-stage,
+  .eye-showcase-grid,
+  .calli-plates,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .sig-canvas-stage {
+    padding: 14px;
+    gap: 16px;
+  }
+  .sig-crop-frame {
+    height: 220px;
+  }
+
+  .eye-arch-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eye-arch-btn {
+    padding: 11px 10px;
+    font-size: 14px;
+  }
+  .eye-full-plate {
+    height: 320px;
+  }
+  .eye-magnifier {
+    height: 200px;
+  }
+  .eye-kv-list {
+    font-size: 14.5px;
+  }
+
+  .inspector-stage {
+    height: 340px;
+  }
+  .inspector-frame,
+  .inspector-frame img {
+    max-height: 320px;
+  }
+  .inspector-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .inspector-metric-val {
+    font-size: 15.5px;
+    white-space: nowrap;
+  }
+  .inspector-metric-lbl {
+    font-size: 11.5px;
+  }
+
+  .comp-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .comp-item {
+    padding: 18px;
+  }
+  .comp-item h3 {
+    font-size: 17px;
+  }
+  .comp-item p {
+    font-size: 14px;
+  }
+  .comp-svg-box {
+    height: 150px;
+  }
+  .comp-thumb-pair {
+    grid-template-columns: 74px 1fr;
+  }
+  .comp-thumb-pair img {
+    width: 74px;
+    height: 90px;
+  }
+
+  .handscroll-vitrine {
+    margin: 16px -16px 0;
+    padding: 26px 0 24px;
+  }
+  .vitrine-top h3 {
+    font-size: 19px;
+  }
+  .scroll-viewport img {
+    height: 210px;
+  }
+  .scroll-stop-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .scroll-stop-desc {
+    font-size: 14px;
+  }
+
+  .ink-spectrum {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ink-swatch {
+    padding: 12px;
+  }
+  .ink-swatch-name {
+    font-size: 15px;
+  }
+  .ink-swatch-ratio {
+    font-size: 12px;
+  }
+  .ink-detail-caption {
+    font-size: 14px;
+  }
+  .calli-plate img {
+    height: 280px;
+  }
+  .calli-plate figcaption {
+    font-size: 13.5px;
+  }
+
+  /* 移动端清初四僧表转为清晰竖排对照卡片 */
+  .monks-table thead {
+    display: none;
+  }
+  .monks-table,
+  .monks-table tbody,
+  .monks-table tr,
+  .monks-table td {
+    display: block;
+    width: 100%;
+  }
+  .monks-table tr {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .monks-table tr:last-child {
+    border-bottom: none;
+  }
+  .monks-table td {
+    padding: 4px 0;
+    border: none;
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .monks-table td:first-child {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .monks-table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    width: 68px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .monks-table td:first-child::before {
+    display: none;
+  }
+
+  /* 移动端画廊改为单列大图欣赏，不把古画挤成小方块 */
+  .gallery-masonry {
+    columns: 1;
+  }
+  .gallery-plate {
+    padding: 14px;
+    margin-bottom: 20px;
+  }
+  .gallery-plate-title strong {
+    font-size: 16.5px;
+  }
+  .gallery-plate-title span {
+    font-size: 13px;
+  }
+  .gallery-plate-meta {
+    font-size: 13px;
+  }
+
+  /* 移动端高清鉴赏室全屏贴合 */
+  .lightbox {
+    padding: 10px;
+  }
+  .lightbox-shell {
+    max-height: 95vh;
+    grid-template-rows: auto 1fr;
+  }
+  .lightbox-visual {
+    min-height: 260px;
+    max-height: 46vh;
+    padding: 14px;
+  }
+  .lightbox-info {
+    padding: 18px 16px;
+    gap: 12px;
+  }
+  .lightbox-info h3 {
+    font-size: 20px;
+  }
+  .lightbox-kv {
+    font-size: 13.5px;
+  }
+  .site-footer {
+    padding: 36px 0 44px;
+  }
+  .footer-grid > div:last-child {
+    text-align: left !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨点无多泪点多 · 八大山人艺术全览图志</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="description" content="以多维信息图表、实测留白量化数据、长卷互动导览与馆藏真迹原作，全面解构明末清初画坛宗师八大山人（朱耷，1626–1705）的艺术宇宙。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- 顶部图志导航 -->
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="seal-mark seal-2x2" aria-hidden="true"><span>八</span><span>山</span><span>大</span><span>人</span></span>
+        <span class="nav-brand-title">八大山人艺术图志</span>
+      </a>
+      <nav class="nav-links" aria-label="章节导航">
+        <a href="#sec-timeline">八十年谱</a>
+        <a href="#sec-signature">哭笑签押</a>
+        <a href="#sec-white-eye">白眼力学</a>
+        <a href="#sec-void">留白量化</a>
+        <a href="#sec-composition">奇险与长卷</a>
+        <a href="#sec-brush">笔墨书法</a>
+        <a href="#sec-lineage">画史星图</a>
+        <a href="#sec-gallery">真迹全录</a>
+        <a href="https://github.com/holynova/bada-shanren-art" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 开卷展台 HERO ==================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-title-wrap">
+            <div class="hero-vertical-col" aria-hidden="true">墨点无多泪点多</div>
+            <div class="hero-main">
+              <h1>八大山人<br />艺术全览图志</h1>
+              <p class="hero-sub">
+                朱耷（1626–1705），大明宁王九世孙，国变后逃禅青云谱，晚号「八大山人」。他以十笔孤鱼、一足寒禽、白眼向天与八成留白，重写了中国水墨的视觉语法。本页以实测构图数据、十组交互图表与十六幅馆藏真迹，全景解构其孤冷绝尘的艺术世界。
+              </p>
+              <blockquote class="hero-quote">
+                <p>「墨点无多泪点多，山河仍是旧山河。折流江水心如铁，一任沧桑老雪个。」</p>
+                <cite>—— 题画诗意 · 朱耷（传綮 / 雪个 / 八大山人）</cite>
+              </blockquote>
+
+              <div class="hero-facts">
+                <div>
+                  <div class="hero-fact-val num">80.5<span>%</span></div>
+                  <div class="hero-fact-label">15幅原作实测平均留白率</div>
+                </div>
+                <div>
+                  <div class="hero-fact-val num">30<span>+</span></div>
+                  <div class="hero-fact-label">一生更易名号与禅宗法名</div>
+                </div>
+                <div>
+                  <div class="hero-fact-val num">1626–1705</div>
+                  <div class="hero-fact-label">八十载家国浮沉与艺境升华</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧三联馆藏真迹主展台 -->
+          <div class="hero-stage" id="heroStage">
+            <figure class="hero-plate-main">
+              <div class="hero-plate-frame" id="heroMainFrame" title="点击进入高清鉴赏室">
+                <img id="heroMainImg" src="assets/works/solitary_bird.jpg" alt="八大山人《独立睥睨图》原作" />
+              </div>
+              <figcaption class="plate-meta-bar">
+                <div>
+                  <div class="plate-meta-title" id="heroMainTitle">《独立睥睨图》</div>
+                  <div class="plate-meta-sub" id="heroMainMeta">约 1690–1700 · 立轴 · 纸本水墨</div>
+                </div>
+                <span class="num" id="heroMainVoid" style="color: var(--cinnabar); font-weight: 600; font-size: 13px;">留白 73.4%</span>
+              </figcaption>
+            </figure>
+
+            <div class="hero-side-stack" id="heroThumbStack" role="tablist" aria-label="切换封面展示原作">
+              <!-- 由 charts.js 动态渲染 3 幅镇卷原作 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第一章：八十年浮沉与艺境迁变曲线 ==================== -->
+    <section class="chapter" id="sec-timeline">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-glyph" aria-hidden="true">年</div>
+          <div>
+            <h2>八十年浮沉与艺境迁变双轨年表</h2>
+            <p class="chapter-lead">
+              八大山人的画风绝非天生极简。从王孙遗少到逃禅僧侣，再到五十四岁临川佯狂撕袍还俗，其笔墨经历了一场由繁入简、由隐忍到爆发、最终归于苍茫静穆的剧烈蜕变。移动指针可查看各年三项艺境指标，点击分期可对照同期馆藏原作。
+            </p>
+          </div>
+        </div>
+
+        <div class="chart-surface">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">1626–1705 艺术演进三轨曲线图</h3>
+              <p class="chart-subtitle">横轴为公元纪年与虚岁，纵轴对比笔墨简括度、孤愤情绪张力与存世作品密度（相对指数 0–100）</p>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-line" style="background: var(--ink);"></span>笔墨简括度</span>
+              <span class="legend-item"><span class="legend-line" style="background: var(--cinnabar);"></span>孤愤张力指数</span>
+              <span class="legend-item"><span class="legend-line" style="background: var(--indigo);"></span>存世创作密度</span>
+            </div>
+          </div>
+          <div class="mobile-scroll-hint">← 左右滑动查看 1626–1705 完整八十年曲线 →</div>
+          <div class="chart-svg-wrap" id="timelineChartWrap">
+            <div class="svg-tooltip" id="timelineTooltip"></div>
+          </div>
+        </div>
+
+        <div class="era-spread">
+          <div class="era-detail-box">
+            <div>
+              <div class="era-tabs" id="eraTabs" role="tablist"></div>
+              <div class="era-detail-meta">
+                <span class="num" id="eraYears"></span>
+                <span id="eraAge"></span>
+              </div>
+              <h3 id="eraName"></h3>
+              <p id="eraSummary"></p>
+            </div>
+            <div class="era-style-note">
+              <strong>笔墨特征：</strong><span id="eraStyle"></span>
+            </div>
+          </div>
+
+          <figure class="era-plate">
+            <div class="era-plate-img" id="eraPlateTrigger" title="点击放大鉴赏原作">
+              <img id="eraPlateImg" src="assets/works/two_chicks.jpg" alt="对应时期原作" />
+            </div>
+            <figcaption class="plate-meta-bar">
+              <div>
+                <div class="plate-meta-title" id="eraPlateTitle"></div>
+                <div class="plate-meta-sub" id="eraPlateSub"></div>
+              </div>
+              <button class="pill-btn" id="eraInspectBtn" type="button">鉴赏真迹</button>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第二章：哭之笑之 · 名号演变与签押解剖 ==================== -->
+    <section class="chapter" id="sec-signature">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-glyph" aria-hidden="true">名</div>
+          <div>
+            <h2>哭之？笑之？名号迁变与「八大山人」签押解剖</h2>
+            <p class="chapter-lead">
+              从大明宗室「朱耷」到禅僧「传綮」「雪个」，再从狂士自嘲「驴」「屋驴」最终凝聚为五十九岁后的「八大山人」，三十余个名号是一部无字的心理自传。更奇绝的是，他把「八大山人」四字以草书连缀成视觉双关——既像「哭之」，又似「笑之」。
+            </p>
+          </div>
+        </div>
+
+        <div class="sig-grid">
+          <!-- 左：名号流变桑基流向图 -->
+          <div class="chart-surface">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">一生名号演进流向图（1626–1705）</h3>
+                <p class="chart-subtitle">点击或悬停任意阶段节点，查看名号背后的身世隐喻</p>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" id="monikerFlowWrap"></div>
+            <div id="monikerNote" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-mid);"></div>
+          </div>
+
+          <!-- 右：交互式「八大山人」签押拆解实验台 -->
+          <div class="sig-lab">
+            <div>
+              <div class="chart-header" style="margin-bottom: 14px;">
+                <div>
+                  <h3 class="chart-title">「八大山人」签押双关解剖仪</h3>
+                  <p class="chart-subtitle">切换三种读法，观察笔画如何幻化为「哭之」与「笑之」</p>
+                </div>
+              </div>
+              <div class="pill-group" id="sigModeGroup" role="tablist">
+                <button class="pill-btn cinnabar active" data-mode="bada" type="button">原押：八大山人</button>
+                <button class="pill-btn cinnabar" data-mode="cry" type="button">解构：哭之</button>
+                <button class="pill-btn cinnabar" data-mode="laugh" type="button">解构：笑之</button>
+              </div>
+            </div>
+
+            <div class="sig-canvas-stage">
+              <div class="sig-vector-box" id="sigVectorBox">
+                <!-- 动态矢量签押解构图 -->
+              </div>
+              <div class="sig-photo-compare">
+                <div class="sig-crop-frame" id="sigPhotoTrigger" title="点击查看《鸟石图》全幅原作">
+                  <img src="assets/works/bird_rock.jpg" alt="《鸟石图》右上角真迹落款与朱印局部" />
+                </div>
+                <span style="font-size: 12px; color: var(--ink-muted);">真迹对照：《鸟石图》右上角「八大山人画」与朱文大印</span>
+              </div>
+            </div>
+
+            <p class="sig-explanation" id="sigExplanation"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第三章：白眼向天 · 眼神力学与物象变形 ==================== -->
+    <section class="chapter" id="sec-white-eye">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-glyph" aria-hidden="true">眼</div>
+          <div>
+            <h2>白眼向天：物象变形与眼神力学图解</h2>
+            <p class="chapter-lead">
+              传统中国花鸟讲究「翎毛肖生、温润祥和」，八大山人却彻底改写禽鱼的解剖逻辑：他将圆目改为方眶、把黑瞳顶向眼眶上缘露出大片白睛，让鸟儿单足悬立于斜坡危石，让游鱼在无水的宣纸间翻眼看天。这并非失真，而是以视觉变形直写孤傲风骨。
+            </p>
+          </div>
+        </div>
+
+        <div class="eye-layout">
+          <!-- 左：传统院体 vs 八大变形 交互解剖图 -->
+          <div class="eye-compare-panel">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">花鸟造形力学对照解剖</h3>
+                <p class="chart-subtitle">切换模式，直观比较眼眶几何、视线仰角与单足静力重心</p>
+              </div>
+              <div class="pill-group" id="anatomyToggle">
+                <button class="pill-btn cinnabar active" data-view="bada" type="button">八大式变形</button>
+                <button class="pill-btn" data-view="trad" type="button">传统院体</button>
+                <button class="pill-btn" data-view="both" type="button">叠影对比</button>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" id="eyeAnatomySvgWrap"></div>
+            <div id="eyeAnatomyCaption" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-mid);"></div>
+          </div>
+
+          <!-- 右：四大经典白眼原型真迹对照 -->
+          <div>
+            <div class="eye-arch-tabs" id="eyeArchTabs" role="tablist"></div>
+            <div class="eye-showcase">
+              <div class="eye-showcase-grid">
+                <div class="eye-full-plate" id="eyeFullTrigger" title="点击进入高清鉴赏室">
+                  <img id="eyeFullImg" src="assets/works/solitary_bird.jpg" alt="白眼原型原作全幅" />
+                </div>
+                <div class="eye-detail-col">
+                  <div class="eye-magnifier">
+                    <img id="eyeMagImg" src="assets/works/solitary_bird.jpg" alt="眼神局部放大" />
+                    <span class="eye-magnifier-tag">眼部神情局部放大</span>
+                  </div>
+                  <dl class="eye-kv-list">
+                    <div class="eye-kv-item">
+                      <dt>原作出处</dt>
+                      <dd id="eyeWorkTitle"></dd>
+                    </div>
+                    <div class="eye-kv-item">
+                      <dt>视线仰角与眼眶</dt>
+                      <dd id="eyeAngleVal"></dd>
+                    </div>
+                    <div class="eye-kv-item">
+                      <dt>姿态力学</dt>
+                      <dd id="eyePostureVal"></dd>
+                    </div>
+                    <div class="eye-kv-item" style="border-bottom: none; padding-bottom: 0;">
+                      <dt>精神隐喻</dt>
+                      <dd id="eyeMetaphorVal" style="font-weight: 400; color: var(--ink-mid); line-height: 1.6;"></dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第四章：计白当黑 · 留白率与视觉重心量化图谱 ==================== -->
+    <section class="chapter" id="sec-void">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-glyph" aria-hidden="true">白</div>
+          <div>
+            <h2>计白当黑：15幅馆藏原作留白率与视觉重心实测</h2>
+            <p class="chapter-lead">
+              人们常说八大山人「惜墨如金」，究竟有多极致？我们对本图志收录的 15 幅馆藏高清原作进行了像素级亮度分布与墨迹加权质心测算：其平均留白率高达 <strong class="num">80.5%</strong>，《鲶鱼图》《双雏图》《鱼石图轴》更是以不到十分之一的着墨撑起满纸乾坤；而视觉重心几乎全部刻意偏离几何中心，形成震撼的「失衡之美」。
+            </p>
+          </div>
+        </div>
+
+        <div class="void-top-grid">
+          <!-- 左：15幅原作留白率实测柱状图 -->
+          <div class="chart-surface">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">各幅原作实测留白占比排行（%）</h3>
+                <p class="chart-subtitle">基于馆藏高清真迹画心区域像素测算；点击任意柱条在下方实时透视该作构图</p>
+              </div>
+              <span class="num" style="font-size: 12.5px; color: var(--cinnabar);">均值 80.5%</span>
+            </div>
+            <div class="chart-svg-wrap" id="voidBarWrap"></div>
+          </div>
+
+          <!-- 右：视觉重心二维散点图 -->
+          <div class="chart-surface">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">视觉重心坐标分布（破平图谱）</h3>
+                <p class="chart-subtitle">墨迹加权质心在画幅中的落点，几乎全部逃离中央「安全区」</p>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" id="centerScatterWrap">
+              <div class="svg-tooltip" id="scatterTooltip"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 下方：联动原作构图透视叠加仪 -->
+        <div class="inspector-spread">
+          <div class="inspector-stage">
+            <div class="inspector-frame" id="inspectorFrame">
+              <img id="inspectorImg" src="assets/works/two_chicks.jpg" alt="原作构图透视" />
+              <svg class="inspector-overlay-svg" id="inspectorOverlay" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+
+          <div class="inspector-controls">
+            <div>
+              <h3 id="inspectorTitle" style="margin: 0 0 6px; font-size: 24px;"></h3>
+              <p id="inspectorMeta" style="margin: 0; font-size: 13.5px; color: var(--ink-muted);"></p>
+            </div>
+
+            <div class="inspector-metrics">
+              <div>
+                <div class="inspector-metric-val num" id="insVoidPct"></div>
+                <div class="inspector-metric-lbl">实测留白占比</div>
+              </div>
+              <div>
+                <div class="inspector-metric-val num" id="insInkPct" style="color: var(--ink);"></div>
+                <div class="inspector-metric-lbl">实际着墨面积</div>
+              </div>
+              <div>
+                <div class="inspector-metric-val num" id="insCenter" style="color: var(--indigo);"></div>
+                <div class="inspector-metric-lbl">重心坐标 (X, Y)</div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 12.5px; color: var(--ink-muted); margin-bottom: 8px;">叠加构图透视层（点击开关）：</div>
+              <div class="toggle-list" id="overlayToggleList">
+                <button class="toggle-chip on" data-layer="center" type="button">重心质心点</button>
+                <button class="toggle-chip on" data-layer="tension" type="button">气势张力线</button>
+                <button class="toggle-chip on" data-layer="seal" type="button">款印配重区</button>
+                <button class="toggle-chip" data-layer="thirds" type="button">九宫黄金线</button>
+              </div>
+            </div>
+
+            <p id="inspectorNote" style="margin: 0; font-size: 14.5px; color: var(--ink-mid); line-height: 1.75;"></p>
+            <div>
+              <button class="pill-btn cinnabar active" id="inspectorZoomBtn" type="button">打开高清鉴赏室</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第五章：造险破平 · 五大构图法与《鱼鸭图卷》长卷导览 ==================== -->
+    <section class="chapter" id="sec-composition">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-glyph" aria-hidden="true">势</div>
+          <div>
+            <h2>造险破平：五大奇险构图法与五米长卷导览</h2>
+            <p class="chapter-lead">
+              八大山人既是诗人与禅僧，更是超前于时代三百年的空间构成大师。无论是立轴中违背重力的「倒悬危石」、劈空穿行的中锋荷茎，还是近五米长卷《鱼鸭图卷》中如古琴散音般起伏的疏密节律，皆体现出惊人的现代形式美感。
+            </p>
+          </div>
+        </div>
+
+        <!-- 五大奇险构图几何蓝图卡片 -->
+        <div class="comp-row" id="compBlueprintRow"></div>
+
+        <!-- 全宽暗调展柜：《鱼鸭图卷》9712px 互动手卷剧场 -->
+        <div class="handscroll-vitrine">
+          <div class="vitrine-inner">
+            <div class="vitrine-top">
+              <div>
+                <h3>《鱼鸭图卷》互动手卷展柜</h3>
+                <p>1689（己巳） · 上海博物馆藏 · 纸本水墨手卷（纵 30.2 cm，横 489.5 cm）· 支持左右拖拽展卷，传统观画自右向左</p>
+              </div>
+              <span class="num" id="scrollPosReadout" style="font-size: 12.5px; color: var(--vitrine-muted);">当前展卷位置：卷首</span>
+            </div>
+
+            <div class="scroll-viewport" id="scrollViewport" tabindex="0" aria-label="可横向拖拽的《鱼鸭图卷》原作高清长卷">
+              <img id="scrollImg" src="assets/works/fish_duck_scroll_hd.jpg" alt="八大山人《鱼鸭图卷》上海博物馆藏全卷原作" />
+            </div>
+
+            <div class="scroll-wave-wrap">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; color: var(--vitrine-muted);">
+                <span>全卷实测墨韵疏密波形图（左：卷尾题诗 ← 传统观画方向 ← 右：卷首引白）</span>
+                <span>点击波形或下方节点可瞬移展卷</span>
+              </div>
+              <div class="chart-svg-wrap" id="scrollWaveSvgWrap"></div>
+              <div class="scroll-stops" id="scrollStops"></div>
+              <p class="scroll-stop-desc" id="scrollStopDesc"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第六章：以书入画 · 笔墨五色、八大体书法与多维风格雷达 ==================== -->
+    <section class="chapter" id="sec-brush">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-glyph" aria-hidden="true">墨</div>
+          <div>
+            <h2>以书入画：篆籀中锋、墨分五色与多维风格雷达</h2>
+            <p class="chapter-lead">
+              八大山人晚年画艺的终极秘密藏在他的书法里。他以「秃笔中锋」临习王羲之《兰亭序》数十通，彻底消融了董其昌的尖巧妍媚，化方折为浑圆，如「锥画沙」「屋漏痕」。当这种篆籀线质注入墨荷、危石与秋林，便成就了独步清初的沉雄苍古。
+            </p>
+          </div>
+        </div>
+
+        <div class="brush-grid">
+          <!-- 左：六轴多维风格对比雷达图 -->
+          <div class="chart-surface">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">六维艺术风格雷达图（分期与跨家对照）</h3>
+                <p class="chart-subtitle">勾选任意 1–3 个对象叠加对比其风格维度</p>
+              </div>
+            </div>
+            <div class="toggle-list" id="radarToggleList" style="margin-bottom: 16px;"></div>
+            <div class="chart-svg-wrap" id="radarSvgWrap"></div>
+          </div>
+
+          <!-- 右：中锋篆籀解剖 + 墨分五色 + 两幅书法真迹 -->
+          <div style="display: flex; flex-direction: column; gap: 22px;">
+            <div class="chart-surface">
+              <div class="chart-header">
+                <div>
+                  <h3 class="chart-title">笔法剖面：侧锋露圭 vs 八大中锋篆籀</h3>
+                  <p class="chart-subtitle">线条截面与起收笔力学示意</p>
+                </div>
+              </div>
+              <div class="chart-svg-wrap" id="brushPhysicsWrap"></div>
+
+              <div class="ink-spectrum" id="inkSpectrum"></div>
+              <div class="ink-detail-caption" id="inkDetailCaption"></div>
+            </div>
+
+            <div class="calli-plates">
+              <figure class="calli-plate" data-work="calligraphy_lanting" title="点击进入高清鉴赏室">
+                <img src="assets/works/calligraphy_lanting.jpg" alt="八大山人《行书临兰亭序轴》故宫博物院藏" />
+                <figcaption><strong>《行书临兰亭序轴》</strong> · 北京故宫博物院藏 · 化晋人风流为浑圆篆意</figcaption>
+              </figure>
+              <figure class="calli-plate" data-work="calligraphy_poem" title="点击进入高清鉴赏室">
+                <img src="assets/works/calligraphy_poem.jpg" alt="八大山人《行书题画诗轴》故宫博物院藏" />
+                <figcaption><strong>《行书题画诗轴》</strong> · 北京故宫博物院藏 · 去尽圭角，绵里藏针</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第七章：清初四僧与三百年画史承传星图 ==================== -->
+    <section class="chapter" id="sec-lineage">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-glyph" aria-hidden="true">脉</div>
+          <div>
+            <h2>清初四僧与三百年中国画史承传星图</h2>
+            <p class="chapter-lead">
+              齐白石一生以「青藤雪个远凡胎」自励，恨不能生前三百年为八大磨墨理纸；吴昌硕、潘天寿、张大千皆从其孤峭笔墨中汲取变法胆魄。点击或悬停下方星图节点，可追溯八大山人上承宋元明、并峙清初四僧、下启三百年写意画史的完整脉络。
+            </p>
+          </div>
+        </div>
+
+        <div class="lineage-wrap">
+          <div class="chart-surface">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">中国写意画史承传网络图（五代至当代）</h3>
+                <p class="chart-subtitle">点击任意宗师节点，高亮其师承渊源与后世回响</p>
+              </div>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-dot" style="background: var(--indigo);"></span>上承宗师</span>
+                <span class="legend-item"><span class="legend-dot" style="background: var(--cinnabar);"></span>八大山人</span>
+                <span class="legend-item"><span class="legend-dot" style="background: var(--ochre);"></span>并峙 / 下启</span>
+              </div>
+            </div>
+            <div class="mobile-scroll-hint">← 左右滑动探索三百年画史承传星图 →</div>
+            <div class="chart-svg-wrap" id="lineageSvgWrap"></div>
+          </div>
+
+          <aside class="lineage-info" id="lineageInfoBox">
+            <div>
+              <h3 id="linName">八大山人</h3>
+              <div class="lineage-era" id="linEra">1626–1705 · 集大成极简宗师</div>
+              <p id="linDesc"></p>
+            </div>
+            <div style="padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-muted);">
+              <strong style="color: var(--ink); display: block; margin-bottom: 6px;">关联画史脉络：</strong>
+              <span id="linConnections"></span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 清初四僧特征横向矩阵 -->
+        <div class="monks-table-wrap">
+          <table class="monks-table">
+            <thead>
+              <tr>
+                <th>清初四僧</th>
+                <th>身世背景</th>
+                <th>核心气象</th>
+                <th>笔墨标志</th>
+                <th>空间策略</th>
+                <th>代表巨制</th>
+              </tr>
+            </thead>
+            <tbody id="fourMonksBody"></tbody>
+          </table>
+        </div>
+
+        <!-- 存世题材占比环形图 + 全球核心馆藏分布图 -->
+        <div class="stats-dual-grid">
+          <div class="chart-surface">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">传世作品题材结构分布</h3>
+                <p class="chart-subtitle">花鸟鱼鸭与荷石合计占比近六成，晚年山水与书法并成双峰</p>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" id="genreDonutWrap"></div>
+          </div>
+
+          <div class="chart-surface">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">全球核心博物馆藏品规模分布</h3>
+                <p class="chart-subtitle">主要公共博物馆公开著录藏品估量（件/套，含立轴、册页、手卷与书法）</p>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" id="museumBarWrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第八章：真迹全卷图录与高清鉴赏室 ==================== -->
+    <section class="chapter" id="sec-gallery">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-glyph" aria-hidden="true">录</div>
+          <div>
+            <h2>馆藏真迹全卷图录</h2>
+            <p class="chapter-lead">
+              本页面所有分析皆基于以下 16 幅馆藏真迹与《鱼鸭图卷》长卷原图。画廊忠实保留每一幅立轴、册页、镜心与书法横幅的原始长宽比例，不做暴力裁切；点击任意画作即可打开高清鉴赏室，细察笔墨款印与题跋。
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-toolbar">
+          <div class="pill-group" id="galleryFilters" role="tablist">
+            <button class="pill-btn cinnabar active" data-cat="all" type="button">全部真迹 (17)</button>
+            <button class="pill-btn" data-cat="bird" type="button">花鸟孤禽</button>
+            <button class="pill-btn" data-cat="fish" type="button">鱼鸭水禽</button>
+            <button class="pill-btn" data-cat="lotus" type="button">荷花松鹿</button>
+            <button class="pill-btn" data-cat="landscape" type="button">晚年山水</button>
+            <button class="pill-btn" data-cat="calligraphy" type="button">八大书法</button>
+          </div>
+          <span style="font-size: 13px; color: var(--ink-muted);">点击任意画幅进入高清放大与构图解析</span>
+        </div>
+
+        <div class="gallery-masonry" id="galleryMasonry"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 高清博物馆鉴赏室 Lightbox ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox-shell">
+      <div class="lightbox-visual" id="lbVisual">
+        <button class="lightbox-close" id="lbClose" type="button" aria-label="关闭鉴赏室">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 3l10 10M13 3L3 13" />
+          </svg>
+        </button>
+        <img id="lbImg" src="assets/works/solitary_bird.jpg" alt="馆藏高清真迹预览" title="点击切换 1× / 1.45× 放大" />
+      </div>
+      <div class="lightbox-info">
+        <div>
+          <h3 id="lbTitle"></h3>
+          <div id="lbEnTitle" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 14px;"></div>
+          <dl class="lightbox-kv">
+            <dt>创作年代</dt><dd id="lbYear"></dd>
+            <dt>形制材质</dt><dd id="lbFormat"></dd>
+            <dt>收藏出处</dt><dd id="lbMuseum"></dd>
+            <dt>实测留白</dt><dd class="num" id="lbVoid"></dd>
+            <dt>款识印章</dt><dd id="lbSig"></dd>
+          </dl>
+          <p id="lbInscription" style="font-size: 14px; color: var(--ink); margin: 14px 0 10px; line-height: 1.75;"></p>
+          <p id="lbAnalysis" style="font-size: 13.5px; color: var(--ink-mid); margin: 0; line-height: 1.75;"></p>
+        </div>
+        <div class="lightbox-nav">
+          <button class="pill-btn" id="lbPrev" type="button">上一幅</button>
+          <button class="pill-btn" id="lbNext" type="button">下一幅</button>
+          <button class="pill-btn cinnabar active" id="lbZoomToggle" type="button" style="margin-left: auto;">放大细察</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 尾跋 Colophon -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-seal-row">
+            <span class="seal-mark seal-2x2" aria-hidden="true"><span>八</span><span>山</span><span>大</span><span>人</span></span>
+            <strong style="font-size: 16px; color: var(--ink); letter-spacing: 0.1em;">墨点无多泪点多 · 八大山人艺术全览图志</strong>
+          </div>
+          <p style="margin: 0; max-width: 60ch; line-height: 1.8;">
+            本图志所有原作影像均取自故宫博物院、上海博物馆、明尼阿波利斯美术馆、印第安纳波利斯艺术博物馆、日本泉屋博古馆及 Wikimedia Commons 公开公有领域高精馆藏。留白占比、视觉重心坐标及《鱼鸭图卷》墨韵波形均基于收录原作真迹实测计算生成。
+          </p>
+        </div>
+        <div style="text-align: right; color: var(--ink-muted);">
+          <div>朱耷（1626–1705）· 诞辰四百周年纪念视觉志 · <span class="num">v1.0.0</span></div>
+          <div style="margin-top: 6px; font-size: 12.5px;">
+            <a href="https://github.com/holynova/bada-shanren-art" target="_blank" rel="noopener noreferrer" style="color: var(--cinnabar); text-decoration: none;">GitHub 源码</a>
+            ·
+            <a href="https://xiaosang.cc/" target="_blank" rel="noopener noreferrer" style="color: var(--ink-mid); text-decoration: none;">小桑作品集</a>
+            · 键盘 ← / → 切换藏品 · Esc 退出
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+</body>
+</html>
