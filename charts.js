@@ -903,59 +903,114 @@
     const descEl = document.getElementById("scrollStopDesc");
     const readout = document.getElementById("scrollPosReadout");
 
-    const W = 1120, H = 76;
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, style: "cursor:pointer;", role: "img", "aria-label": "《鱼鸭图卷》实测墨韵疏密波形" });
+    const W = 1120, H = 96;
+    const BASE_Y = H - 10;
+    const TOP_Y = 26;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, style: "cursor:pointer; touch-action:none;", role: "img", "aria-label": "《鱼鸭图卷》实测墨韵疏密波形" });
     const pts = handscroll.waveLtoR.map((v, i) => [
-      (i / (handscroll.waveLtoR.length - 1)) * W,
-      H - 10 - (v / 100) * (H - 22)
+      ((i + 0.5) / handscroll.waveLtoR.length) * W,
+      BASE_Y - (v / 100) * (BASE_Y - TOP_Y - 4)
     ]);
     const lineD = smoothPath(pts);
-    const areaD = `${lineD} L ${W} ${H - 10} L 0 ${H - 10} Z`;
-    el("path", { d: areaD, fill: "rgba(239, 233, 221, 0.18)" }, svg);
+    const areaD = `${lineD} L ${W} ${BASE_Y} L 0 ${BASE_Y} Z`;
+    el("path", { d: areaD, fill: "rgba(239, 233, 221, 0.16)" }, svg);
     el("path", { d: lineD, fill: "none", stroke: "#EFE9DD", "stroke-width": "1.6" }, svg);
 
-    // 标出 5 个观画节点
+    // 当前视窗滑块框（置于节点标签下方，避免遮挡文字点击）
+    const viewBracket = el("rect", {
+      x: W - 160, y: 20, width: 160, height: BASE_Y - 18,
+      fill: "rgba(184, 58, 46, 0.22)", stroke: "#D95B4E", "stroke-width": "1.6", rx: 2
+    }, svg);
+
+    // 标出 5 个观画节点（与长卷实际位置 1:1 严格对齐）
+    const stopMarkers = new Map();
     handscroll.stops.forEach(s => {
       const x = (s.pos / 100) * W;
-      el("line", { x1: x, y1: 6, x2: x, y2: H - 10, stroke: "rgba(158, 42, 34, 0.7)", "stroke-dasharray": "2 2" }, svg);
-      el("circle", { cx: x, cy: 10, r: 3.5, fill: "#9E2A22" }, svg);
+      const g = el("g", { class: "wave-stop", "data-stop": s.id, style: "cursor:pointer;" }, svg);
+      const line = el("line", { x1: x, y1: 20, x2: x, y2: BASE_Y, stroke: "rgba(217, 91, 78, 0.55)", "stroke-dasharray": "2 2" }, g);
+      const dot = el("circle", { cx: x, cy: 20, r: 3.5, fill: "#C94A3E" }, g);
+      let anchor = "middle";
+      let tx = x;
+      if (s.pos <= 10) { anchor = "start"; tx = Math.max(4, x - 6); }
+      else if (s.pos >= 88) { anchor = "end"; tx = Math.min(W - 4, x + 6); }
+      const label = el("text", {
+        x: tx, y: 12,
+        "text-anchor": anchor,
+        fill: "#CFC7BA",
+        "font-size": "11.5",
+        "font-family": "var(--font-serif)"
+      }, g);
+      label.textContent = s.short || s.label;
+      g.addEventListener("click", e => {
+        e.stopPropagation();
+        scrollToPercent(s.pos);
+      });
+      stopMarkers.set(s.id, { g, line, dot, label });
     });
-
-    // 当前视窗滑块框
-    const viewBracket = el("rect", {
-      x: W - 160, y: 2, width: 160, height: H - 4,
-      fill: "rgba(158, 42, 34, 0.20)", stroke: "#C94A3E", "stroke-width": "1.6", rx: 2
-    }, svg);
 
     waveWrap.innerHTML = "";
     waveWrap.appendChild(svg);
 
     function syncBracket() {
-      const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
-      const ratio = viewport.scrollLeft / maxScroll;
-      const bw = Math.max(46, (viewport.clientWidth / Math.max(1, viewport.scrollWidth)) * W);
-      viewBracket.setAttribute("width", bw.toFixed(1));
-      viewBracket.setAttribute("x", (ratio * (W - bw)).toFixed(1));
+      const scrollW = Math.max(1, viewport.scrollWidth);
+      const clientW = viewport.clientWidth;
+      const maxScroll = Math.max(1, scrollW - clientW);
+      const ratio = Math.min(1, Math.max(0, viewport.scrollLeft / maxScroll));
 
-      // 传统手卷从右(100%)向(0%)展开
-      const pctFromLeft = Math.round(((viewport.scrollLeft + viewport.clientWidth * 0.5) / Math.max(1, viewport.scrollWidth)) * 100);
-      let nearest = handscroll.stops[0];
-      let minDist = 999;
-      handscroll.stops.forEach(s => {
-        const d = Math.abs(s.pos - pctFromLeft);
-        if (d < minDist) { minDist = d; nearest = s; }
-      });
-      readout.textContent = `当前展卷：${nearest.label}（距卷首 ${100 - pctFromLeft}%）`;
+      const rawBw = (clientW / scrollW) * W;
+      const bw = Math.min(W, Math.max(46, rawBw));
+      const bx = rawBw >= 46
+        ? (viewport.scrollLeft / scrollW) * W
+        : ratio * (W - bw);
+      viewBracket.setAttribute("width", bw.toFixed(1));
+      viewBracket.setAttribute("x", Math.min(W - bw, Math.max(0, bx)).toFixed(1));
+
+      // 视窗中心在全卷自左起的精确百分比，首尾两端优先锁死对应端点
+      const pctFromLeft = ((viewport.scrollLeft + clientW * 0.5) / scrollW) * 100;
+      let nearest = handscroll.stops[handscroll.stops.length - 1];
+      if (ratio >= 0.985) {
+        nearest = handscroll.stops[handscroll.stops.length - 1];
+      } else if (ratio <= 0.015) {
+        nearest = handscroll.stops[0];
+      } else {
+        let minDist = 999;
+        handscroll.stops.forEach(s => {
+          const d = Math.abs(s.pos - pctFromLeft);
+          if (d < minDist) { minDist = d; nearest = s; }
+        });
+      }
+
+      const unrollPct = Math.round((1 - ratio) * 100);
+      readout.textContent = `当前展卷：${nearest.label}（自右展卷 ${unrollPct}%）`;
       descEl.textContent = nearest.desc;
       Array.from(stopsBox.children).forEach(b => b.classList.toggle("active", b.dataset.stop === nearest.id));
+      stopMarkers.forEach((m, id) => {
+        const active = id === nearest.id;
+        m.dot.setAttribute("r", active ? "4.8" : "3.5");
+        m.dot.setAttribute("fill", active ? "#F26B5E" : "#B8473D");
+        m.line.setAttribute("stroke", active ? "rgba(242, 107, 94, 0.95)" : "rgba(217, 91, 78, 0.45)");
+        m.label.setAttribute("fill", active ? "#FAF7F1" : "#B8B0A3");
+        m.label.setAttribute("font-weight", active ? "700" : "400");
+      });
     }
 
-    function scrollToPercent(posPct) {
-      const target = (posPct / 100) * viewport.scrollWidth - viewport.clientWidth * 0.5;
-      viewport.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+    function scrollToPercent(posPct, instant = false) {
+      const scrollW = viewport.scrollWidth;
+      const clientW = viewport.clientWidth;
+      const maxScroll = Math.max(0, scrollW - clientW);
+      let target;
+      if (posPct <= 5) target = 0;
+      else if (posPct >= 92) target = maxScroll;
+      else target = (posPct / 100) * scrollW - clientW * 0.5;
+      const clamped = Math.min(maxScroll, Math.max(0, target));
+      if (instant) {
+        viewport.scrollLeft = clamped;
+      } else {
+        viewport.scrollTo({ left: clamped, behavior: "smooth" });
+      }
     }
 
-    // 渲染 5 个快速跳卷按钮
+    // 渲染 5 个快速跳卷按钮（自左至右与上方画卷、波形节点空间顺序严格一致）
     stopsBox.innerHTML = "";
     handscroll.stops.forEach(s => {
       const btn = document.createElement("button");
@@ -967,12 +1022,25 @@
       stopsBox.appendChild(btn);
     });
 
-    // 点击波形瞬移
-    svg.addEventListener("click", e => {
+    // 点击或拖动波形瞬移 / 连续展卷
+    let waveDragging = false;
+    function scrubWave(clientX, instant) {
       const r = svg.getBoundingClientRect();
-      const pct = ((e.clientX - r.left) / r.width) * 100;
-      scrollToPercent(pct);
+      const pct = Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100));
+      scrollToPercent(pct, instant);
+    }
+    svg.addEventListener("pointerdown", e => {
+      if (e.target.closest && e.target.closest(".wave-stop")) return;
+      waveDragging = true;
+      svg.setPointerCapture(e.pointerId);
+      scrubWave(e.clientX, true);
     });
+    svg.addEventListener("pointermove", e => {
+      if (!waveDragging) return;
+      scrubWave(e.clientX, true);
+    });
+    svg.addEventListener("pointerup", () => { waveDragging = false; });
+    svg.addEventListener("pointercancel", () => { waveDragging = false; });
 
     // 鼠标拖拽展卷
     let isDown = false, startX = 0, startLeft = 0;

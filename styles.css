@@ -1204,6 +1204,7 @@ button {
 .scroll-stops {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 8px;
   margin-top: 14px;
 }
